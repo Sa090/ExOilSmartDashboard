@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Maintenance Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Workshop Prototype</p>
+        <h1>Machine Maintenance Dashboard</h1>
+        <p class="subtitle">Monitor machine status, vibration, temperature, and risk level</p>
+      </div>
+      <div class="demo-note">Mock data only</div>
+    </header>
+
+    <section class="summary-grid" aria-label="Machine summary">
+      <article class="summary-card">
+        <span class="card-label">Total Machines</span>
+        <strong id="totalMachines">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">Running</span>
+        <strong id="runningMachines">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">Warning</span>
+        <strong id="warningMachines">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">Stopped</span>
+        <strong id="stoppedMachines">0</strong>
+      </article>
+      <article class="summary-card high-risk">
+        <span class="card-label">High Risk Machines</span>
+        <strong id="highRiskMachines">0</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Status Overview</h2>
+            <p>Number of machines by current status</p>
+          </div>
+        </div>
+        <div id="statusChart" class="bar-chart" aria-label="Bar chart showing machines by status"></div>
+      </div>
+
+      <div class="panel filter-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Filters</h2>
+            <p>Focus the table for a maintenance review</p>
+          </div>
+        </div>
+        <div class="filters">
+          <label for="statusFilter">
+            Filter by Status
+            <select id="statusFilter">
+              <option value="All">All Status</option>
+              <option value="Running">Running</option>
+              <option value="Warning">Warning</option>
+              <option value="Stopped">Stopped</option>
+            </select>
+          </label>
+          <label for="riskFilter">
+            Filter by Risk Level
+            <select id="riskFilter">
+              <option value="All">All Risk Levels</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-header table-title-row">
+        <div>
+          <h2>Machine Status Table</h2>
+          <p id="tableCount">Showing 0 machines</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Machine ID</th>
+              <th>Machine Name</th>
+              <th>Area</th>
+              <th>Status</th>
+              <th>Vibration Level</th>
+              <th>Temperature</th>
+              <th>Last Maintenance Date</th>
+              <th>Risk Level</th>
+              <th>Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody id="machineTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
